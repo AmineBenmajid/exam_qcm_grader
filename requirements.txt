@@ -1,0 +1,28 @@
+numpy>=1.24,<3.0
+opencv-python-headless>=4.8,<5.0
+openpyxl>=3.1,<4.0
+
+
+Steps to Push to GitHub
+
+Create a new empty repository on GitHub (do not initialize it with a README, .gitignore, or license, since you already have them), then copy its HTTPS URL (e.g. https://github.com/<your-username>/imti7an-omr-grader.git).
+
+Initialize Git and push from PowerShell:
+
+powershell
+cd "e:\Irrelevant Stuff\Entrepreneurship\Imti7an\GitHub open source"
+# Optional: remove the duplicate local test folder before committing
+# Remove-Item -Recurse -Force "examples\exams 2"
+git init
+git status
+git add .
+git commit -m "Initial commit: open-source OMR exam grader with web UI and Docker support"
+git branch -M main
+git remote add origin https://github.com/<your-username>/<your-repo-name>.git
+git push -u origin main
+
+(Reminder for Docker) Rebuild your local Docker image once so the container picks up the simplified 2-field UI:
+
+powershell
+docker build -t imti7an-grader .
+docker run --rm -p 8000:8000 imti7an-grader
